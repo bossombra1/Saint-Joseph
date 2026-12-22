@@ -138,6 +138,8 @@
                         :active="request()->is('internal/gallery*')" />
                     <x-admin-nav-link href="{{ route('admin.highlights.index') }}" icon="clapperboard" label="Video Highlights"
                         :active="request()->is('internal/highlights*')" />
+                    <x-admin-nav-link href="{{ route('admin.facebook-sync.index') }}" icon="facebook" label="Facebook Sync"
+                        :active="request()->is('internal/facebook-sync*')" />
 
                     <div class="relative">
                         <x-admin-nav-link href="{{ route('admin.chats.index') }}" icon="messages-square" label="Live Chat"
