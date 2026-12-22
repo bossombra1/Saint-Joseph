@@ -10,7 +10,7 @@ use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\EventsController;
-use App\Http\Controllers\FacebookLiveWebhookController;
+use App\Http\Controllers\FacebookLiveWebhookController;\nuse App\Http\Controllers\FacebookSyncController;
 use App\Http\Controllers\GalleryAlbumController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GoogleAuthController;
@@ -138,6 +138,11 @@ Route::middleware(['auth', 'throttle:admin'])->group(function () {
 
     // Role: super_admin or soccom
     Route::middleware('role:super_admin,soccom')->group(function () {
+        Route::get('/internal/facebook-sync', [FacebookSyncController::class, 'index'])->name('admin.facebook-sync.index');
+        Route::post('/internal/facebook-sync/run', [FacebookSyncController::class, 'sync'])->name('admin.facebook-sync.run');
+        Route::post('/internal/facebook-sync/{facebookPost}/approve', [FacebookSyncController::class, 'approve'])->name('admin.facebook-sync.approve');
+        Route::post('/internal/facebook-sync/{facebookPost}/reject', [FacebookSyncController::class, 'reject'])->name('admin.facebook-sync.reject');
+
         Route::resource('/internal/schedules', ScheduleController::class)->names('admin.schedules');
         Route::resource('/internal/announcements', AnnouncementController::class)->names('admin.announcements');
         Route::resource('/internal/events', EventsController::class)->names('admin.events');
