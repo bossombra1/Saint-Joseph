@@ -16,6 +16,7 @@ class SyncFacebookPage extends Command
     {
         try {
             $result = $service->sync();
+            Cache::forget('facebook_page_sync_last_error');
             Cache::put('facebook_page_sync_last_at', now()->toIso8601String());
             Cache::put('facebook_page_sync_last_result', $result);
             $this->info(sprintf('Facebook checked: %d; new: %d; updated: %d.', $result['checked'], $result['created'], $result['updated']));
